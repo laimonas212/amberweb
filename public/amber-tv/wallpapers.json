@@ -2,6 +2,14 @@
 	"version": 1,
 	"wallpapers": [
 		{
+			"id": "nature-00",
+			"title": "Chase Atlantic",
+			"category": "Pop",
+			"url": "/wallpapers/images/chase-atlantic.jpg",
+			"thumbnail": "/wallpapers/thumbnails/chase-atlantic.jpg",
+			"credit": "google"
+		},
+		{
 			"id": "nature-01",
 			"title": "Misty Valley",
 			"category": "Nature",
