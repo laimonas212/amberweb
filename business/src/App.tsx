@@ -1,10 +1,9 @@
 import { useState } from "react";
 import {
-  Activity, ArrowDownLeft, ArrowUpRight, Bell, BriefcaseBusiness, CalendarDays,
-  Check, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock3, Command,
-  Download, FileCheck2, FilePlus2, FileText, Filter, LayoutDashboard, LogOut,
+  Activity, ArrowUpRight, Bell, Briefcase, HelpCircle, Clock3,
+  Check, ChevronDown, FileCheck2, FilePlus2, FileText, Filter, LayoutDashboard, LogOut,
   MoreHorizontal, Plus, Search, Settings2, ShieldCheck, Sparkles, Users,
-  Wallet, X, Menu, Building2, TrendingUp, ReceiptText
+  Wallet, X, Menu, TrendingUp, ReceiptText
 } from "lucide-react";
 
 type Section = "overview" | "invoices" | "clients" | "services" | "contracts" | "settings";
@@ -12,7 +11,7 @@ const nav = [
   { id: "overview" as Section, label: "Apžvalga", icon: LayoutDashboard },
   { id: "invoices" as Section, label: "Sąskaitos", icon: ReceiptText, count: "12" },
   { id: "clients" as Section, label: "Klientai", icon: Users },
-  { id: "services" as Section, label: "Paslaugos", icon: BriefcaseBusiness },
+  { id: "services" as Section, label: "Paslaugos", icon: Briefcase },
   { id: "contracts" as Section, label: "Sutartys", icon: FileCheck2 },
 ];
 const invoices = [
@@ -47,7 +46,7 @@ function App({ onLogout }: { onLogout: () => void }) {
       <nav>{nav.map(item => <button key={item.id} className={`nav-item ${section === item.id ? "active" : ""}`} onClick={() => {setSection(item.id);setMobileNav(false);}}><item.icon size={18}/><span>{item.label}</span>{item.count && <em>{item.count}</em>}</button>)}</nav>
       <div className="nav-label settings-label">PASKYRA</div>
       <button className={`nav-item ${section === "settings" ? "active" : ""}`} onClick={() => setSection("settings")}><Settings2 size={18}/><span>Nustatymai</span></button>
-      <div className="sidebar-bottom"><div className="help-card"><div className="help-icon"><CircleHelp size={17}/></div><b>Reikia pagalbos?</b><p>Peržiūrėk trumpą naudojimo gidą.</p><button onClick={() => notify("Naudojimo gidas bus paruoštas vėliau.")}>Atidaryti gidą <ArrowUpRight size={13}/></button></div><div className="profile"><div className="profile-avatar">LS</div><div><b>Laimonas</b><small>Administratorius</small></div><button className="icon-btn" onClick={onLogout}><LogOut size={16}/></button></div></div>
+      <div className="sidebar-bottom"><div className="help-card"><div className="help-icon"><HelpCircle size={17}/></div><b>Reikia pagalbos?</b><p>Peržiūrėk trumpą naudojimo gidą.</p><button onClick={() => notify("Naudojimo gidas bus paruoštas vėliau.")}>Atidaryti gidą <ArrowUpRight size={13}/></button></div><div className="profile"><div className="profile-avatar">LS</div><div><b>Laimonas</b><small>Administratorius</small></div><button className="icon-btn" onClick={onLogout}><LogOut size={16}/></button></div></div>
     </aside>
     {mobileNav && <button className="mobile-scrim" aria-label="Uždaryti meniu" onClick={() => setMobileNav(false)}/>}
     <main className="main">
@@ -66,7 +65,7 @@ function App({ onLogout }: { onLogout: () => void }) {
           <section className="panel invoices-panel"><div className="panel-heading"><div><h2>Naujausios sąskaitos</h2><p>Paskutiniai dokumentai tavo darbo erdvėje</p></div><button className="text-btn" onClick={() => setSection("invoices")}>Visos sąskaitos <ArrowUpRight size={14}/></button></div><InvoiceTable rows={invoices.slice(0,4)} onSelect={() => notify("Sąskaitos peržiūra bus prijungta.")}/></section>
         </>}
         {section === "invoices" && <section className="panel invoices-panel full-panel"><div className="table-toolbar"><div className="filter-tabs">{["Visos","Apmokėta","Laukiama","Vėluoja"].map(x=><button key={x} className={filter===x?"selected":""} onClick={()=>setFilter(x)}>{x}</button>)}</div><button className="secondary-btn" onClick={() => notify("Filtrai bus išplėsti.")}><Filter size={15}/> Filtruoti</button></div><InvoiceTable rows={filteredInvoices} onSelect={() => notify("Sąskaitos peržiūra bus prijungta.")}/></section>}
-        {section !== "overview" && section !== "invoices" && <section className="panel empty-panel"><div className="empty-icon">{section==="clients"?<Users/>:section==="services"?<BriefcaseBusiness/>:section==="contracts"?<FileCheck2/>:<Settings2/>}</div><h2>{section==="clients"?"Klientų valdymas":section==="services"?"Paslaugų katalogas":section==="contracts"?"Sutarčių šablonai":"Darbo erdvės nustatymai"}</h2><p>{section==="clients"?"Čia matysi klientų kontaktus, įmonės duomenis ir susietus dokumentus.":section==="services"?"Susikurk paslaugas ir naudok jas sąskaitų eilutėse.":section==="contracts"?"Kurk šablonus su dinaminiais laukais ir redaguok sutartis prieš pasirašymą.":"Valdyk paslaugų teikėjus, logotipus, numeraciją ir paskyros nustatymus."}</p><button className="primary-btn" onClick={() => notify("Šis modulis bus įgyvendintas kitame etape.")}><Sparkles size={16}/> Pradėti kurti</button></section>}
+        {section !== "overview" && section !== "invoices" && <section className="panel empty-panel"><div className="empty-icon">{section==="clients"?<Users/>:section==="services"?<Briefcase/>:section==="contracts"?<FileCheck2/>:<Settings2/>}</div><h2>{section==="clients"?"Klientų valdymas":section==="services"?"Paslaugų katalogas":section==="contracts"?"Sutarčių šablonai":"Darbo erdvės nustatymai"}</h2><p>{section==="clients"?"Čia matysi klientų kontaktus, įmonės duomenis ir susietus dokumentus.":section==="services"?"Susikurk paslaugas ir naudok jas sąskaitų eilutėse.":section==="contracts"?"Kurk šablonus su dinaminiais laukais ir redaguok sutartis prieš pasirašymą.":"Valdyk paslaugų teikėjus, logotipus, numeraciją ir paskyros nustatymus."}</p><button className="primary-btn" onClick={() => notify("Šis modulis bus įgyvendintas kitame etape.")}><Sparkles size={16}/> Pradėti kurti</button></section>}
         <footer className="footer"><span>© 2026 Amber Business</span><span><ShieldCheck size={13}/> Tavo verslo dokumentai vienoje vietoje</span><span>v0.1 · Preview</span></footer>
       </div>
     </main>
