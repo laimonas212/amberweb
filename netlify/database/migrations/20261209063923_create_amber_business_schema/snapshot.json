@@ -1,0 +1,2915 @@
+{
+  "version": "8",
+  "dialect": "postgres",
+  "id": "00a06369-df39-4723-83dc-5ae95191516d",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "ddl": [
+    {
+      "name": "amber_business",
+      "entityType": "schemas"
+    },
+    {
+      "values": [
+        "individual",
+        "company"
+      ],
+      "name": "client_type",
+      "entityType": "enums",
+      "schema": "amber_business"
+    },
+    {
+      "values": [
+        "draft",
+        "final",
+        "signed",
+        "cancelled"
+      ],
+      "name": "contract_status",
+      "entityType": "enums",
+      "schema": "amber_business"
+    },
+    {
+      "values": [
+        "invoice",
+        "contract"
+      ],
+      "name": "document_type",
+      "entityType": "enums",
+      "schema": "amber_business"
+    },
+    {
+      "values": [
+        "pending",
+        "sent",
+        "failed"
+      ],
+      "name": "email_status",
+      "entityType": "enums",
+      "schema": "amber_business"
+    },
+    {
+      "values": [
+        "text",
+        "textarea",
+        "number",
+        "date",
+        "email",
+        "select"
+      ],
+      "name": "template_field_type",
+      "entityType": "enums",
+      "schema": "amber_business"
+    },
+    {
+      "values": [
+        "draft",
+        "issued",
+        "paid",
+        "cancelled"
+      ],
+      "name": "invoice_status",
+      "entityType": "enums",
+      "schema": "amber_business"
+    },
+    {
+      "values": [
+        "automatic",
+        "custom"
+      ],
+      "name": "numbering_type",
+      "entityType": "enums",
+      "schema": "amber_business"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "clients",
+      "entityType": "tables",
+      "schema": "amber_business"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "contract_template_fields",
+      "entityType": "tables",
+      "schema": "amber_business"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "contract_template_versions",
+      "entityType": "tables",
+      "schema": "amber_business"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "contract_templates",
+      "entityType": "tables",
+      "schema": "amber_business"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "contracts",
+      "entityType": "tables",
+      "schema": "amber_business"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "document_files",
+      "entityType": "tables",
+      "schema": "amber_business"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "invoice_emails",
+      "entityType": "tables",
+      "schema": "amber_business"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "invoice_items",
+      "entityType": "tables",
+      "schema": "amber_business"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "invoice_sequences",
+      "entityType": "tables",
+      "schema": "amber_business"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "invoices",
+      "entityType": "tables",
+      "schema": "amber_business"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "providers",
+      "entityType": "tables",
+      "schema": "amber_business"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "services",
+      "entityType": "tables",
+      "schema": "amber_business"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "name": "id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "clients"
+    },
+    {
+      "type": "client_type",
+      "typeSchema": "amber_business",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "client_type",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "clients"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "name",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "clients"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "business_code",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "clients"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "vat_code",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "clients"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "address",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "clients"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "email",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "clients"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "phone",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "clients"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "notes",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "clients"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "created_at",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "clients"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "updated_at",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "clients"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "name": "id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_template_fields"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "template_version_id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_template_fields"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "field_key",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_template_fields"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "field_label",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_template_fields"
+    },
+    {
+      "type": "template_field_type",
+      "typeSchema": "amber_business",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "field_type",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_template_fields"
+    },
+    {
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "name": "is_required",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_template_fields"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "default_value",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_template_fields"
+    },
+    {
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "options",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_template_fields"
+    },
+    {
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "name": "sort_order",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_template_fields"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "name": "id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_template_versions"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "template_id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_template_versions"
+    },
+    {
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "version_number",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_template_versions"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "original_html",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_template_versions"
+    },
+    {
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "editor_json",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_template_versions"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "sealed_at",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_template_versions"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "created_at",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_template_versions"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "updated_at",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_template_versions"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "name": "id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_templates"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "name",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_templates"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "description",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_templates"
+    },
+    {
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "name": "is_active",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_templates"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "created_at",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_templates"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "updated_at",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contract_templates"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "name": "id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "provider_id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "client_id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "template_id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "template_version_id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "contract_number",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "contract_date",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "type": "contract_status",
+      "typeSchema": "amber_business",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'draft'",
+      "generated": null,
+      "identity": null,
+      "name": "status",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'{}'",
+      "generated": null,
+      "identity": null,
+      "name": "field_values",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "final_html",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "pdf_file_id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "created_at",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "updated_at",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "name": "id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "document_files"
+    },
+    {
+      "type": "document_type",
+      "typeSchema": "amber_business",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "document_type",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "document_files"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "document_id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "document_files"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "case when document_type = 'invoice' then document_id end",
+        "type": "stored"
+      },
+      "identity": null,
+      "name": "invoice_id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "document_files"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "case when document_type = 'contract' then document_id end",
+        "type": "stored"
+      },
+      "identity": null,
+      "name": "contract_id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "document_files"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "file_name",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "document_files"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "storage_path",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "document_files"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "mime_type",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "document_files"
+    },
+    {
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "file_size",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "document_files"
+    },
+    {
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "1",
+      "generated": null,
+      "identity": null,
+      "name": "version",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "document_files"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "created_at",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "document_files"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "name": "id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_emails"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "invoice_id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_emails"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "recipient_email",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_emails"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "subject",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_emails"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "message",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_emails"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "provider_name",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_emails"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "external_message_id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_emails"
+    },
+    {
+      "type": "email_status",
+      "typeSchema": "amber_business",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'pending'",
+      "generated": null,
+      "identity": null,
+      "name": "status",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_emails"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "error_message",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_emails"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "sent_at",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_emails"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "created_at",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_emails"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "name": "id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_items"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "invoice_id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_items"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "service_id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_items"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "description",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_items"
+    },
+    {
+      "type": "numeric(18,4)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "quantity",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_items"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "unit",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_items"
+    },
+    {
+      "type": "numeric(18,4)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "unit_price",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_items"
+    },
+    {
+      "type": "numeric(7,4)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'0'",
+      "generated": null,
+      "identity": null,
+      "name": "discount",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_items"
+    },
+    {
+      "type": "numeric(7,4)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'0'",
+      "generated": null,
+      "identity": null,
+      "name": "vat_rate",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_items"
+    },
+    {
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "name": "vat_exempt",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_items"
+    },
+    {
+      "type": "numeric(18,2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "round(quantity * unit_price * (100 - discount) * 0.01, 2)",
+        "type": "stored"
+      },
+      "identity": null,
+      "name": "line_subtotal",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_items"
+    },
+    {
+      "type": "numeric(18,2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "round(round(quantity * unit_price * (100 - discount) * 0.01, 2) * vat_rate * 0.01, 2)",
+        "type": "stored"
+      },
+      "identity": null,
+      "name": "line_vat",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_items"
+    },
+    {
+      "type": "numeric(18,2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "round(quantity * unit_price * (100 - discount) * 0.01, 2) + round(round(quantity * unit_price * (100 - discount) * 0.01, 2) * vat_rate * 0.01, 2)",
+        "type": "stored"
+      },
+      "identity": null,
+      "name": "line_total",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_items"
+    },
+    {
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "name": "sort_order",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_items"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "created_at",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_items"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "name": "id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_sequences"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "provider_id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_sequences"
+    },
+    {
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "year",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_sequences"
+    },
+    {
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "1",
+      "generated": null,
+      "identity": null,
+      "name": "next_number",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_sequences"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "created_at",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_sequences"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "updated_at",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoice_sequences"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "name": "id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "provider_id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "client_id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "invoice_number",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "type": "numbering_type",
+      "typeSchema": "amber_business",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'automatic'",
+      "generated": null,
+      "identity": null,
+      "name": "numbering_type",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "issue_date",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "type": "date",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "due_date",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'EUR'",
+      "generated": null,
+      "identity": null,
+      "name": "currency",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "type": "numeric(18,2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'0'",
+      "generated": null,
+      "identity": null,
+      "name": "subtotal",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "type": "numeric(18,2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'0'",
+      "generated": null,
+      "identity": null,
+      "name": "vat_total",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "type": "numeric(18,2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'0'",
+      "generated": null,
+      "identity": null,
+      "name": "total",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "type": "invoice_status",
+      "typeSchema": "amber_business",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'draft'",
+      "generated": null,
+      "identity": null,
+      "name": "status",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "show_logo",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "notes",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "provider_snapshot",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "client_snapshot",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "pdf_file_id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "created_at",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "updated_at",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "issued_at",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "name": "id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "name",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "business_name",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "business_code",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "vat_code",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "activity_type",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "address",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "email",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "phone",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "bank_name",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "bank_account",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "logo_url",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "name": "default_show_logo",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "invoice_prefix",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'PREFIX-YYYY-NNN'",
+      "generated": null,
+      "identity": null,
+      "name": "invoice_number_format",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "name": "reset_numbering_yearly",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "30",
+      "generated": null,
+      "identity": null,
+      "name": "default_payment_days",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "name": "is_active",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "created_at",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "updated_at",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "name": "id",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "services"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "name",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "services"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "description",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "services"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "default_unit",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "services"
+    },
+    {
+      "type": "numeric(18,4)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'1'",
+      "generated": null,
+      "identity": null,
+      "name": "default_quantity",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "services"
+    },
+    {
+      "type": "numeric(18,4)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'0'",
+      "generated": null,
+      "identity": null,
+      "name": "default_price",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "services"
+    },
+    {
+      "type": "numeric(7,4)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'0'",
+      "generated": null,
+      "identity": null,
+      "name": "default_vat_rate",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "services"
+    },
+    {
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "name": "is_active",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "services"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "created_at",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "services"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "updated_at",
+      "entityType": "columns",
+      "schema": "amber_business",
+      "table": "services"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "template_version_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "sort_order",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "template_fields_version_order_idx",
+      "entityType": "indexes",
+      "schema": "amber_business",
+      "table": "contract_template_fields"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "contract_number",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "contracts_number_idx",
+      "entityType": "indexes",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "client_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "contracts_client_idx",
+      "entityType": "indexes",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "status",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "contracts_status_idx",
+      "entityType": "indexes",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "template_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "template_version_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "contracts_template_version_idx",
+      "entityType": "indexes",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "invoice_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "created_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "invoice_emails_invoice_created_idx",
+      "entityType": "indexes",
+      "schema": "amber_business",
+      "table": "invoice_emails"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "invoice_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "sort_order",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "invoice_items_invoice_order_idx",
+      "entityType": "indexes",
+      "schema": "amber_business",
+      "table": "invoice_items"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "service_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "invoice_items_service_idx",
+      "entityType": "indexes",
+      "schema": "amber_business",
+      "table": "invoice_items"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "invoice_number",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "invoices_number_idx",
+      "entityType": "indexes",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "client_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "invoices_client_idx",
+      "entityType": "indexes",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "issue_date",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "invoices_issue_date_idx",
+      "entityType": "indexes",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "status",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "invoices_status_idx",
+      "entityType": "indexes",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "template_version_id"
+      ],
+      "schemaTo": "amber_business",
+      "tableTo": "contract_template_versions",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "name": "contract_template_fields_dqfkquQGFHGp_fkey",
+      "entityType": "fks",
+      "schema": "amber_business",
+      "table": "contract_template_fields"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "template_id"
+      ],
+      "schemaTo": "amber_business",
+      "tableTo": "contract_templates",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "name": "contract_template_versions_t5JfXJB7usqx_fkey",
+      "entityType": "fks",
+      "schema": "amber_business",
+      "table": "contract_template_versions"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "provider_id"
+      ],
+      "schemaTo": "amber_business",
+      "tableTo": "providers",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "name": "contracts_provider_id_providers_id_fkey",
+      "entityType": "fks",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "client_id"
+      ],
+      "schemaTo": "amber_business",
+      "tableTo": "clients",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "name": "contracts_client_id_clients_id_fkey",
+      "entityType": "fks",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        "template_id",
+        "template_version_id"
+      ],
+      "schemaTo": "amber_business",
+      "tableTo": "contract_template_versions",
+      "columnsTo": [
+        "template_id",
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "name": "contracts_template_version_fk",
+      "entityType": "fks",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        "id",
+        "pdf_file_id"
+      ],
+      "schemaTo": "amber_business",
+      "tableTo": "document_files",
+      "columnsTo": [
+        "contract_id",
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "name": "contracts_pdf_owner_fk",
+      "entityType": "fks",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "invoice_id"
+      ],
+      "schemaTo": "amber_business",
+      "tableTo": "invoices",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "name": "document_files_invoice_id_invoices_id_fkey",
+      "entityType": "fks",
+      "schema": "amber_business",
+      "table": "document_files"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "contract_id"
+      ],
+      "schemaTo": "amber_business",
+      "tableTo": "contracts",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "name": "document_files_contract_id_contracts_id_fkey",
+      "entityType": "fks",
+      "schema": "amber_business",
+      "table": "document_files"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "invoice_id"
+      ],
+      "schemaTo": "amber_business",
+      "tableTo": "invoices",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "name": "invoice_emails_invoice_id_invoices_id_fkey",
+      "entityType": "fks",
+      "schema": "amber_business",
+      "table": "invoice_emails"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "invoice_id"
+      ],
+      "schemaTo": "amber_business",
+      "tableTo": "invoices",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "name": "invoice_items_invoice_id_invoices_id_fkey",
+      "entityType": "fks",
+      "schema": "amber_business",
+      "table": "invoice_items"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "service_id"
+      ],
+      "schemaTo": "amber_business",
+      "tableTo": "services",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "name": "invoice_items_service_id_services_id_fkey",
+      "entityType": "fks",
+      "schema": "amber_business",
+      "table": "invoice_items"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "provider_id"
+      ],
+      "schemaTo": "amber_business",
+      "tableTo": "providers",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "name": "invoice_sequences_provider_id_providers_id_fkey",
+      "entityType": "fks",
+      "schema": "amber_business",
+      "table": "invoice_sequences"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "provider_id"
+      ],
+      "schemaTo": "amber_business",
+      "tableTo": "providers",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "name": "invoices_provider_id_providers_id_fkey",
+      "entityType": "fks",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "client_id"
+      ],
+      "schemaTo": "amber_business",
+      "tableTo": "clients",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "name": "invoices_client_id_clients_id_fkey",
+      "entityType": "fks",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        "id",
+        "pdf_file_id"
+      ],
+      "schemaTo": "amber_business",
+      "tableTo": "document_files",
+      "columnsTo": [
+        "invoice_id",
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "name": "invoices_pdf_owner_fk",
+      "entityType": "fks",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "clients_pkey",
+      "schema": "amber_business",
+      "table": "clients",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "contract_template_fields_pkey",
+      "schema": "amber_business",
+      "table": "contract_template_fields",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "contract_template_versions_pkey",
+      "schema": "amber_business",
+      "table": "contract_template_versions",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "contract_templates_pkey",
+      "schema": "amber_business",
+      "table": "contract_templates",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "contracts_pkey",
+      "schema": "amber_business",
+      "table": "contracts",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "document_files_pkey",
+      "schema": "amber_business",
+      "table": "document_files",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "invoice_emails_pkey",
+      "schema": "amber_business",
+      "table": "invoice_emails",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "invoice_items_pkey",
+      "schema": "amber_business",
+      "table": "invoice_items",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "invoice_sequences_pkey",
+      "schema": "amber_business",
+      "table": "invoice_sequences",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "invoices_pkey",
+      "schema": "amber_business",
+      "table": "invoices",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "providers_pkey",
+      "schema": "amber_business",
+      "table": "providers",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "services_pkey",
+      "schema": "amber_business",
+      "table": "services",
+      "entityType": "pks"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        "template_version_id",
+        "field_key"
+      ],
+      "nullsNotDistinct": false,
+      "name": "template_fields_version_key",
+      "entityType": "uniques",
+      "schema": "amber_business",
+      "table": "contract_template_fields"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        "template_id",
+        "version_number"
+      ],
+      "nullsNotDistinct": false,
+      "name": "template_versions_number_key",
+      "entityType": "uniques",
+      "schema": "amber_business",
+      "table": "contract_template_versions"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        "template_id",
+        "id"
+      ],
+      "nullsNotDistinct": false,
+      "name": "template_versions_owner_key",
+      "entityType": "uniques",
+      "schema": "amber_business",
+      "table": "contract_template_versions"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        "provider_id",
+        "contract_number"
+      ],
+      "nullsNotDistinct": false,
+      "name": "contracts_provider_number_key",
+      "entityType": "uniques",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        "document_type",
+        "document_id",
+        "version"
+      ],
+      "nullsNotDistinct": false,
+      "name": "document_files_version_key",
+      "entityType": "uniques",
+      "schema": "amber_business",
+      "table": "document_files"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        "invoice_id",
+        "id"
+      ],
+      "nullsNotDistinct": false,
+      "name": "document_files_invoice_owner_key",
+      "entityType": "uniques",
+      "schema": "amber_business",
+      "table": "document_files"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        "contract_id",
+        "id"
+      ],
+      "nullsNotDistinct": false,
+      "name": "document_files_contract_owner_key",
+      "entityType": "uniques",
+      "schema": "amber_business",
+      "table": "document_files"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        "provider_id",
+        "year"
+      ],
+      "nullsNotDistinct": false,
+      "name": "invoice_sequences_provider_year_key",
+      "entityType": "uniques",
+      "schema": "amber_business",
+      "table": "invoice_sequences"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        "provider_id",
+        "invoice_number"
+      ],
+      "nullsNotDistinct": false,
+      "name": "invoices_provider_number_key",
+      "entityType": "uniques",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "storage_path"
+      ],
+      "nullsNotDistinct": false,
+      "name": "document_files_storage_path_key",
+      "schema": "amber_business",
+      "table": "document_files",
+      "entityType": "uniques"
+    },
+    {
+      "value": "btrim(\"name\") <> ''",
+      "name": "clients_name_valid",
+      "entityType": "checks",
+      "schema": "amber_business",
+      "table": "clients"
+    },
+    {
+      "value": "\"field_key\" ~ '^[a-z][a-z0-9_]*$' and btrim(\"field_label\") <> '' and \"sort_order\" >= 0\n\t\tand case when \"field_type\" = 'select' then\n\t\t\tcase when jsonb_typeof(\"options\") = 'array' then jsonb_array_length(\"options\") > 0 else false end\n\t\telse \"options\" is null end",
+      "name": "template_fields_shape_valid",
+      "entityType": "checks",
+      "schema": "amber_business",
+      "table": "contract_template_fields"
+    },
+    {
+      "value": "\"version_number\" > 0 and btrim(\"original_html\") <> ''",
+      "name": "template_versions_content_valid",
+      "entityType": "checks",
+      "schema": "amber_business",
+      "table": "contract_template_versions"
+    },
+    {
+      "value": "btrim(\"name\") <> ''",
+      "name": "contract_templates_name_valid",
+      "entityType": "checks",
+      "schema": "amber_business",
+      "table": "contract_templates"
+    },
+    {
+      "value": "jsonb_typeof(\"field_values\") = 'object'\n\t\tand (\"contract_number\" is null or (\"contract_number\" = btrim(\"contract_number\") and length(\"contract_number\") between 1 and 128))\n\t\tand \"contract_date\" between date '0001-01-01' and date '9999-12-31'\n\t\tand case when \"status\" = 'draft' then \"pdf_file_id\" is null\n\t\telse \"contract_number\" is not null and coalesce(btrim(\"final_html\"), '') <> '' end",
+      "name": "contracts_shape_valid",
+      "entityType": "checks",
+      "schema": "amber_business",
+      "table": "contracts"
+    },
+    {
+      "value": "btrim(\"file_name\") <> '' and btrim(\"storage_path\") <> ''\n\t\tand btrim(\"mime_type\") <> '' and \"file_size\" > 0 and \"version\" > 0",
+      "name": "document_files_metadata_valid",
+      "entityType": "checks",
+      "schema": "amber_business",
+      "table": "document_files"
+    },
+    {
+      "value": "btrim(\"recipient_email\") <> '' and btrim(\"provider_name\") <> ''\n\t\tand (\"status\" = 'sent') = (\"sent_at\" is not null)\n\t\tand (\"status\" <> 'failed' or coalesce(btrim(\"error_message\"), '') <> '')",
+      "name": "invoice_emails_status_valid",
+      "entityType": "checks",
+      "schema": "amber_business",
+      "table": "invoice_emails"
+    },
+    {
+      "value": "btrim(\"description\") <> '' and btrim(\"unit\") <> '' and \"sort_order\" >= 0\n\t\tand \"quantity\" > 0 and \"quantity\" < 'NaN'::numeric and \"unit_price\" >= 0 and \"unit_price\" < 'NaN'::numeric\n\t\tand \"discount\" between 0 and 100 and \"vat_rate\" between 0 and 100 and (not \"vat_exempt\" or \"vat_rate\" = 0)",
+      "name": "invoice_items_inputs_valid",
+      "entityType": "checks",
+      "schema": "amber_business",
+      "table": "invoice_items"
+    },
+    {
+      "value": "\"year\" between 0 and 9999 and \"next_number\" > 0",
+      "name": "invoice_sequences_range_valid",
+      "entityType": "checks",
+      "schema": "amber_business",
+      "table": "invoice_sequences"
+    },
+    {
+      "value": "\"issue_date\" between date '0001-01-01' and date '9999-12-31'\n\t\tand (\"due_date\" is null or \"due_date\" between \"issue_date\" and date '9999-12-31')",
+      "name": "invoices_dates_valid",
+      "entityType": "checks",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "value": "\"invoice_number\" is null or (\"invoice_number\" = btrim(\"invoice_number\") and length(\"invoice_number\") between 1 and 128)",
+      "name": "invoices_number_valid",
+      "entityType": "checks",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "value": "\"currency\" ~ '^[A-Z]{3}$'",
+      "name": "invoices_currency_valid",
+      "entityType": "checks",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "value": "\"subtotal\" >= 0 and \"vat_total\" >= 0 and \"total\" < 'NaN'::numeric and \"total\" = \"subtotal\" + \"vat_total\"",
+      "name": "invoices_totals_valid",
+      "entityType": "checks",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "value": "(\"provider_snapshot\" is null or jsonb_typeof(\"provider_snapshot\") = 'object')\n\t\tand (\"client_snapshot\" is null or jsonb_typeof(\"client_snapshot\") = 'object')",
+      "name": "invoices_snapshots_valid",
+      "entityType": "checks",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "value": "case when \"status\" = 'draft' then\n\t\t\"issued_at\" is null and \"pdf_file_id\" is null and \"total\" = 0 and (\"numbering_type\" = 'custom' or \"invoice_number\" is null)\n\t\telse \"issued_at\" is not null and \"invoice_number\" is not null and \"due_date\" is not null and \"show_logo\" is not null\n\t\tand \"provider_snapshot\" is not null and \"client_snapshot\" is not null end",
+      "name": "invoices_issuance_valid",
+      "entityType": "checks",
+      "schema": "amber_business",
+      "table": "invoices"
+    },
+    {
+      "value": "btrim(\"name\") <> ''",
+      "name": "providers_name_valid",
+      "entityType": "checks",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "value": "\"invoice_prefix\" ~ '^[A-Za-z0-9]+([_-][A-Za-z0-9]+)*[-_]?$' and length(\"invoice_prefix\") <= 32",
+      "name": "providers_prefix_valid",
+      "entityType": "checks",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "value": "length(\"invoice_number_format\") <= 64\n\t\tand \"invoice_number_format\" ~ '^(PREFIX|YYYY|NNN)([-_/]?(PREFIX|YYYY|NNN))*$'\n\t\tand cardinality(string_to_array(\"invoice_number_format\", 'NNN')) = 2\n\t\tand cardinality(string_to_array(\"invoice_number_format\", 'PREFIX')) <= 2\n\t\tand cardinality(string_to_array(\"invoice_number_format\", 'YYYY')) <= 2\n\t\tand (not \"reset_numbering_yearly\" or strpos(\"invoice_number_format\", 'YYYY') > 0)",
+      "name": "providers_format_valid",
+      "entityType": "checks",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "value": "\"default_payment_days\" between 0 and 3650",
+      "name": "providers_payment_days_valid",
+      "entityType": "checks",
+      "schema": "amber_business",
+      "table": "providers"
+    },
+    {
+      "value": "btrim(\"name\") <> '' and btrim(\"default_unit\") <> ''\n\t\tand \"default_quantity\" > 0 and \"default_quantity\" < 'NaN'::numeric\n\t\tand \"default_price\" >= 0 and \"default_price\" < 'NaN'::numeric\n\t\tand \"default_vat_rate\" between 0 and 100",
+      "name": "services_defaults_valid",
+      "entityType": "checks",
+      "schema": "amber_business",
+      "table": "services"
+    }
+  ],
+  "renames": []
+}
