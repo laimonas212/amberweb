@@ -27,7 +27,7 @@ const activity = [
   { icon: FilePlus2, color: "blue", title: "Sukurta nauja sąskaita", detail: "MB „Miesto sodai“ · JS-2026-009", time: "Vakar, 15:42" },
   { icon: FileCheck2, color: "purple", title: "Atnaujinta sutartis", detail: "UAB „Nord projektai“", time: "Vakar, 11:20" },
 ];
-function App() {
+function App({ onLogout }: { onLogout: () => void }) {
   const [section, setSection] = useState<Section>("overview");
   const [mobileNav, setMobileNav] = useState(false);
   const [search, setSearch] = useState("");
@@ -47,7 +47,7 @@ function App() {
       <nav>{nav.map(item => <button key={item.id} className={`nav-item ${section === item.id ? "active" : ""}`} onClick={() => {setSection(item.id);setMobileNav(false);}}><item.icon size={18}/><span>{item.label}</span>{item.count && <em>{item.count}</em>}</button>)}</nav>
       <div className="nav-label settings-label">PASKYRA</div>
       <button className={`nav-item ${section === "settings" ? "active" : ""}`} onClick={() => setSection("settings")}><Settings2 size={18}/><span>Nustatymai</span></button>
-      <div className="sidebar-bottom"><div className="help-card"><div className="help-icon"><CircleHelp size={17}/></div><b>Reikia pagalbos?</b><p>Peržiūrėk trumpą naudojimo gidą.</p><button onClick={() => notify("Naudojimo gidas bus paruoštas vėliau.")}>Atidaryti gidą <ArrowUpRight size={13}/></button></div><div className="profile"><div className="profile-avatar">LS</div><div><b>Laimonas</b><small>Administratorius</small></div><button className="icon-btn" onClick={() => notify("Atsijungimas bus prijungtas su autentifikacija.")}><LogOut size={16}/></button></div></div>
+      <div className="sidebar-bottom"><div className="help-card"><div className="help-icon"><CircleHelp size={17}/></div><b>Reikia pagalbos?</b><p>Peržiūrėk trumpą naudojimo gidą.</p><button onClick={() => notify("Naudojimo gidas bus paruoštas vėliau.")}>Atidaryti gidą <ArrowUpRight size={13}/></button></div><div className="profile"><div className="profile-avatar">LS</div><div><b>Laimonas</b><small>Administratorius</small></div><button className="icon-btn" onClick={onLogout}><LogOut size={16}/></button></div></div>
     </aside>
     {mobileNav && <button className="mobile-scrim" aria-label="Uždaryti meniu" onClick={() => setMobileNav(false)}/>}
     <main className="main">
